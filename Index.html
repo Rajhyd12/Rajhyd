@@ -1,119 +1,240 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jyotish Darpan | Rajkumar</title>
-    <style>
-        :root { --neon: #00ffaa; --bg: #0f0f0f; --card: #1a1a1a; }
-        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: #fff; margin: 0; padding: 20px; display: flex; justify-content: center; }
-        .app-container { width: 100%; max-width: 400px; background: var(--card); border-radius: 20px; padding: 25px; border: 1px solid #333; box-shadow: 0 15px 35px rgba(0,0,0,0.7); position: relative; overflow: hidden; }
-        
-        /* Branding Header */
-        .brand-header { text-align: center; margin-bottom: 30px; }
-        .brand-name { font-size: 1.8rem; font-weight: bold; color: var(--neon); letter-spacing: 2px; margin: 0; text-transform: uppercase; }
-        .brand-sub { font-size: 0.85rem; color: #888; letter-spacing: 1px; }
-        
-        /* Philosophy Quote */
-        .quote-section { font-style: italic; color: #bbb; text-align: center; font-size: 0.9rem; margin: 15px 0; line-height: 1.4; border-top: 1px solid #333; border-bottom: 1px solid #333; padding: 10px 0; }
+  <title>Numerology By Rajkumar</title>
 
-        .input-group { background: #252525; padding: 15px; border-radius: 12px; margin-bottom: 20px; }
-        label { display: block; color: var(--neon); margin-bottom: 8px; font-size: 0.9rem; }
-        input { width: 100%; padding: 12px; background: #121212; border: 1px solid #444; border-radius: 8px; color: #fff; box-sizing: border-box; font-size: 1rem; margin-bottom: 15px; }
-        
-        .btn-gen { width: 100%; padding: 12px; background: var(--neon); border: none; border-radius: 8px; color: #000; font-weight: bold; cursor: pointer; transition: 0.3s; }
-        .btn-gen:hover { transform: scale(1.02); background: #00cc88; }
-        
-        .result-box { background: #252525; padding: 15px; border-radius: 12px; display: none; margin-bottom: 20px; border-left: 5px solid var(--neon); animation: slideIn 0.5s ease; }
-        @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        
-        .res-item { margin: 12px 0; border-bottom: 1px solid #333; padding-bottom: 5px; display: flex; justify-content: space-between; }
-        .res-item span { color: var(--neon); font-weight: bold; }
-        
-        .wa-btn { width: 100%; padding: 15px; background: #25D366; border: none; border-radius: 8px; color: #fff; font-weight: bold; display: none; align-items: center; justify-content: center; text-decoration: none; font-size: 1rem; cursor: pointer; }
-    </style>
+  <style>
+    body {
+      font-family: Arial;
+      background:#0f0f0f;
+      color:white;
+      padding:15px;
+      max-width:500px;
+      margin:auto;
+    }
+
+    .box {
+      background:#1a1a1a;
+      padding:15px;
+      margin-top:12px;
+      border-radius:14px;
+      border:1px solid #333;
+      box-shadow:0 0 10px rgba(0,255,204,0.1);
+    }
+
+    input, button {
+      width:100%;
+      padding:12px;
+      margin-top:5px;
+      border-radius:10px;
+      border:none;
+    }
+
+    .btn {
+      background:#00ffcc;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+    .wa {
+      background:#25D366;
+      color:white;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+    h2 {
+      color:#00ffcc;
+      text-align:center;
+    }
+
+    h3 {
+      color:#ffd700;
+    }
+
+    label {
+      display:block;
+      margin-top:10px;
+    }
+  </style>
 </head>
+
 <body>
 
-<div class="app-container">
-    <div class="brand-header">
-        <p class="brand-sub">Digital Guide</p>
-        <h1 class="brand-name">RAJKUMAR</h1>
-        <div class="quote-section">
-            "Ishwar ko niyam se zyada niyat pasand hai,<br>Niyat saaf ho toh niyam apne aap phal dete hain."
-        </div>
-    </div>
-    
-    <div class="input-group">
-        <label>Apna Naam</label>
-        <input type="text" id="userName" placeholder="Yahan naam likhein">
-        <label>Janm Tithi (DOB)</label>
-        <input type="date" id="userDob">
-        <button class="btn-gen" onclick="generateReport()">Bhaagya Phal Dekhein</button>
-    </div>
+<h2>🔢 Numerology<br><small>By Rajkumar</small></h2>
 
-    <div id="results" class="result-box">
-        <div class="res-item">🔢 Life Path: <span id="lp">--</span></div>
-        <div class="res-item">📉 Missing Numbers: <span id="mn">--</span></div>
-        <div class="res-item">🪐 Ruling Planet: <span id="rp">--</span></div>
-        <div class="res-item">🧿 Remedy: <span id="rem">--</span></div>
-    </div>
+<div class="box">
+  <h3>Enter Details</h3>
 
-    <button id="waBtn" class="wa-btn" onclick="contactWA()">
-        💬 Consult with Rajkumar
-    </button>
+  <label>Full Name</label>
+  <input type="text" id="name" placeholder="Enter your name">
+
+  <label>Date of Birth</label>
+  <input type="date" id="dob">
+
+  <button class="btn" onclick="generate()">Generate Report</button>
+</div>
+
+<div class="box">
+  <h3>📊 Numbers</h3>
+  <div id="result"></div>
+</div>
+
+<div class="box">
+  <h3>🧠 Insight</h3>
+  <div id="insight"></div>
+</div>
+
+<div class="box">
+  <h3>❌ Missing Numbers</h3>
+  <div id="missing"></div>
+</div>
+
+<div class="box">
+  <h3>🧿 Remedies</h3>
+  <div id="remedies"></div>
+</div>
+
+<div class="box">
+  <h3>✏️ Name Correction</h3>
+  <p>Missing numbers ke hisaab se name correct karwana ho to WhatsApp kare</p>
+  <button class="wa" onclick="whatsapp()">Name Correction on WhatsApp</button>
 </div>
 
 <script>
-function generateReport() {
-    const dobValue = document.getElementById('userDob').value;
-    const name = document.getElementById('userName').value || "User";
-    if(!dobValue) return alert("Bhai, DOB toh daalo!");
 
-    const cleanDate = dobValue.replace(/-/g, ""); 
-    
-    let sum = 0;
-    cleanDate.split('').forEach(n => sum += parseInt(n));
-    while(sum > 9) {
-        sum = sum.toString().split('').reduce((a,b) => parseInt(a) + parseInt(b), 0);
-    }
+let data = {};
 
-    let missing = [];
-    for(let i=1; i<=9; i++) {
-        if(!cleanDate.includes(i.toString())) missing.push(i);
-    }
-
-    const info = {
-        1: ["Sun", "Surya Dev ko jal dein"],
-        2: ["Moon", "Somvar ka vrat rakhein"],
-        3: ["Jupiter", "Guru ko peela daan karein"],
-        4: ["Rahu", "Ganesh ji ki upasna"],
-        5: ["Mercury", "Paudhon ko pani dein"],
-        6: ["Venus", "Shukra Dev ka dhyan karein"],
-        7: ["Ketu", "Kutte ko roti dein"],
-        8: ["Saturn", "Shani Mandir mein deepak jalayein"],
-        9: ["Mars", "Hanuman Chalisa padhein"]
-    };
-
-    document.getElementById('lp').innerText = sum;
-    document.getElementById('mn').innerText = missing.join(", ");
-    document.getElementById('rp').innerText = info[sum][0];
-    document.getElementById('rem').innerText = info[sum][1];
-    
-    document.getElementById('results').style.display = "block";
-    document.getElementById('waBtn').style.display = "flex";
+// reduce number
+function reduce(num){
+  while(num > 9){
+    num = num.toString().split("").reduce((a,b)=>a+Number(b),0);
+  }
+  return num;
 }
 
-function contactWA() {
-    const name = document.getElementById('userName').value || "User";
-    const lp = document.getElementById('lp').innerText;
-    
-    // YAHAN APNA ASLI NUMBER DALEIN (91 ke sath)
-    const myNum = "91XXXXXXXXXX"; 
-
-    const text = `Namaste Rajkumar Ji,\n\nMera naam ${name} hai. Mera Life Path ${lp} hai. Maine aapki website par report dekhi, mujhe aage ki jankari chahiye.`;
-    window.open(`https://wa.me/${myNum}?text=${encodeURIComponent(text)}`, '_blank');
+// life path
+function lifePath(dob){
+  return reduce(
+    dob.replaceAll("-","").split("").reduce((a,b)=>a+Number(b),0)
+  );
 }
+
+// destiny number (name)
+function destinyNumber(name){
+  let map = {
+    A:1,B:2,C:3,D:4,E:5,F:6,G:7,H:8,I:9,
+    J:1,K:2,L:3,M:4,N:5,O:6,P:7,Q:8,R:9,
+    S:1,T:2,U:3,V:4,W:5,X:6,Y:7,Z:8
+  };
+
+  let sum = 0;
+
+  name.toUpperCase().split("").forEach(ch=>{
+    if(map[ch]) sum += map[ch];
+  });
+
+  return reduce(sum);
+}
+
+// insight
+function getInsight(life){
+  let text = "";
+
+  if(life == 1) text = "Leader type, independent nature";
+  if(life == 2) text = "Emotional, partnership oriented";
+  if(life == 3) text = "Creative, expressive personality";
+  if(life == 4) text = "Hardworking, practical mindset";
+  if(life == 5) text = "Freedom loving, adaptable";
+  if(life == 6) text = "Family oriented, responsible";
+  if(life == 7) text = "Spiritual, deep thinker";
+  if(life == 8) text = "Power, money karma strong";
+  if(life == 9) text = "Humanitarian, emotional depth";
+
+  return text + "<br><br>🎯 Destiny number defines life direction";
+}
+
+// missing numbers
+function missingNums(dob){
+  let nums = dob.replaceAll("-","").split("");
+  let all = ["1","2","3","4","5","6","7","8","9"];
+  return all.filter(n => !nums.includes(n));
+}
+
+// remedies (numerology based)
+function getRemedy(missing){
+
+  let r = [];
+
+  if(missing.includes("1")) r.push("1 add karo → leadership (A,J,S)");
+  if(missing.includes("2")) r.push("2 add karo → emotions (B,K,T)");
+  if(missing.includes("3")) r.push("3 add karo → creativity (C,L,U)");
+  if(missing.includes("4")) r.push("4 add karo → stability (D,M,V)");
+  if(missing.includes("5")) r.push("5 add karo → communication (E,N,W)");
+  if(missing.includes("6")) r.push("6 add karo → love (F,O,X)");
+  if(missing.includes("7")) r.push("7 add karo → spirituality (G,P,Y)");
+  if(missing.includes("8")) r.push("8 add karo → money power (H,Q,Z)");
+  if(missing.includes("9")) r.push("9 add karo → courage (I,R)");
+
+  return r.join("<br>") || "All numbers balanced 👍";
+}
+
+// generate
+function generate(){
+
+  let name = document.getElementById("name").value;
+  let dob = document.getElementById("dob").value;
+
+  if(!dob){
+    alert("Enter DOB");
+    return;
+  }
+
+  let life = lifePath(dob);
+  let destiny = destinyNumber(name);
+  let missing = missingNums(dob);
+
+  data = {name, dob, life, destiny, missing};
+
+  document.getElementById("result").innerHTML =
+    `🔢 Life Path: ${life}<br>
+     🎯 Destiny: ${destiny}`;
+
+  document.getElementById("insight").innerHTML =
+    getInsight(life);
+
+  document.getElementById("missing").innerHTML =
+    missing.length ? missing.join(", ") : "None";
+
+  document.getElementById("remedies").innerHTML =
+    getRemedy(missing);
+}
+
+// WhatsApp
+function whatsapp(){
+
+  if(!data.dob){
+    alert("Pehle generate karo");
+    return;
+  }
+
+  let msg =
+`🔢 Numerology Name Correction
+
+👤 Name: ${data.name}
+📅 DOB: ${data.dob}
+
+🔢 Life Path: ${data.life}
+🎯 Destiny: ${data.destiny}
+❌ Missing: ${data.missing.join(", ")}
+
+Need name correction`;
+
+  let url = "https://wa.me/919966090908?text=" + encodeURIComponent(msg);
+
+  window.open(url, "_blank");
+}
+
 </script>
 
 </body>
